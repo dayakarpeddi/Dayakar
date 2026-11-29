@@ -221,7 +221,6 @@ mark{background:light-dark(#d8efe9,#1f4a45);color:inherit;border-radius:2px}
  <h2>Publications</h2>
  <div class="tools">
   <input type="search" id="q" placeholder="Search titles, co-authors or journals" aria-label="Search publications">
-  <div class="chips" id="chips" role="group" aria-label="Filter publications"></div>
  </div>
  <p class="count" id="count"></p>
  <ol class="pubs" id="pubs"></ol>
@@ -335,15 +334,12 @@ const T=[
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const list=a=>a.map((p,i)=>`<li><div class="t"><span class="n">[${a.length-i}]</span> ${e(p[0])}${p[4]?` <a class="tag" href="${e(p[4].startsWith('http')?p[4]:'https://doi.org/'+p[4])}">${p[4].startsWith('http')?'Read':'DOI'}</a>`:''}${(p[5]||[]).map(t=>` <span class="rk">${e(t)}</span>`).join('')}</div><div class="a">${e(p[1])}</div><div class="j"><i>${e(p[2])}</i>${p[3]?', '+e(p[3]):''}</div></li>`).join('');
 const $=id=>document.getElementById(id);
-const FIL=['All','ABDC A','ABDC B','Q1','Scopus','UGC-CARE'];let fil='All';
-$('chips').innerHTML=FIL.map(f=>`<button type="button" class="chip" data-f="${e(f)}" aria-pressed="${f==='All'}">${e(f)}</button>`).join('');
 const hl=(t,q)=>{const x=e(t);if(!q)return x;const i=x.toLowerCase().indexOf(e(q).toLowerCase());return i<0?x:x.slice(0,i)+'<mark>'+x.slice(i,i+e(q).length)+'</mark>'+x.slice(i+e(q).length)};
 const renderPubs=()=>{const q=$('q').value.trim();const ql=q.toLowerCase();
- const rows=P.map((p,i)=>[p,P.length-i]).filter(([p])=>(fil==='All'||(p[5]||[]).includes(fil))&&(!ql||(p[0]+' '+p[1]+' '+p[2]+' '+p[3]).toLowerCase().includes(ql)));
+ const rows=P.map((p,i)=>[p,P.length-i]).filter(([p])=>(!ql||(p[0]+' '+p[1]+' '+p[2]+' '+p[3]).toLowerCase().includes(ql)));
  $('count').textContent=rows.length===P.length?`${P.length} journal articles`:`Showing ${rows.length} of ${P.length} journal articles`;
- $('pubs').innerHTML=rows.length?rows.map(([p,n])=>`<li class="rv in"><div class="t"><span class="n">[${n}]</span> ${hl(p[0],q)} <a class="tag" href="https://doi.org/${e(p[4])}">DOI</a>${(p[5]||[]).map(t=>` <span class="rk">${e(t)}</span>`).join('')}</div><div class="a">${hl(p[1],q)}</div><div class="j"><i>${hl(p[2],q)}</i>, ${e(p[3])}</div></li>`).join(''):'<li class="empty">No publications match. Try another word or filter.</li>'};
+ $('pubs').innerHTML=rows.length?rows.map(([p,n])=>`<li class="rv in"><div class="t"><span class="n">[${n}]</span> ${hl(p[0],q)} <a class="tag" href="https://doi.org/${e(p[4])}">DOI</a></div><div class="a">${hl(p[1],q)}</div><div class="j"><i>${hl(p[2],q)}</i>, ${e(p[3])}</div></li>`).join(''):'<li class="empty">No publications match. Try another word or filter.</li>'};
 $('q').addEventListener('input',renderPubs);
-$('chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;fil=b.dataset.f;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);renderPubs()});
 renderPubs();
 document.getElementById('rev').innerHTML=list(R);
 document.getElementById('media').innerHTML=list(MD);
