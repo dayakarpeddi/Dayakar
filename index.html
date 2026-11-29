@@ -64,6 +64,7 @@ ol.pubs{list-style:none;padding:0;margin:0}
 .pubs .a{color:var(--mute);font-size:14px;margin-top:6px}
 .pubs .j{font-size:14px;margin-top:2px}.pubs .j i{color:var(--ink)}
 .tag{display:inline-block;font:600 11px/1 Inter,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:3px;padding:4px 6px;margin-left:6px;vertical-align:2px;text-decoration:none}
+.rk{display:inline-block;font:500 11px/1 Inter,sans-serif;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:4px 6px;margin-left:4px;vertical-align:2px}
 .tag.todo{color:var(--ph);border-color:var(--ph);border-style:dashed}
 ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
 .yr{color:var(--acc);font-weight:700;margin-right:8px}
@@ -104,6 +105,7 @@ ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
   <a href="#bio"><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-5 6-5s6 1.7 6 5"/></svg>Bio</a>
   <a href="#publications"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z"/><path d="M5 7h6M5 10h6M5 13h4"/></svg>Publications</a>
   <a href="#working-papers"><svg viewBox="0 0 16 16"><path d="M4 2h9v13H4z"/><path d="M2 4v11h9"/><path d="M6 6h5M6 9h5"/></svg>Working Papers</a>
+  <a href="#media"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="1"/><path d="M4 5h8M4 8h8M4 11h5"/></svg>Media</a>
   <a href="#projects"><svg viewBox="0 0 16 16"><path d="M1 4h5l1.5 2H15v8H1z"/></svg>Projects</a>
   <a href="#teaching"><svg viewBox="0 0 16 16"><path d="M1 5l7-3 7 3-7 3z"/><path d="M4 7v4c2 1.5 6 1.5 8 0V7"/></svg>Teaching</a>
   <a href="#talks"><svg viewBox="0 0 16 16"><rect x="5" y="1" width="6" height="9" rx="3"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg>Presentations</a>
@@ -153,8 +155,9 @@ ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
 
 <section id="s-publications">
  <h2>Publications</h2>
- <p class="note">Each paper has a dashed <span class="tag todo">DOI</span> button. Replace it with the article's DOI link, and add an abstract if you like.</p>
  <ol class="pubs" id="pubs"></ol>
+ <h2>Under Review</h2>
+ <ol class="pubs" id="rev"></ol>
 </section>
 
 <section id="s-working-papers">
@@ -166,18 +169,25 @@ ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
  <ol class="pubs" id="pb"></ol>
 </section>
 
+<section id="s-media">
+ <h2>Media and Op-eds</h2>
+ <ol class="pubs" id="media"></ol>
+</section>
+
 <section id="s-projects">
  <h2>Projects</h2>
  <h3>Ongoing</h3>
- <ul class="plain"><li>Research projects funded by the Ministry of Agriculture &amp; Farmers Welfare, Government of India, at AERC, GIPE. <span class="ph">Add project titles and years</span></li></ul>
+ <ol class="pubs">
+  <li><div class="t">Optimal Utilization of Solar Energy for Electric Vehicles (EVs): Comprehensive Analysis and Strategic Measures</div><div class="j">Funded by the Indian Council of Social Science Research (ICSSR), jointly</div></li>
+  <li><div class="t">Impact of Change on the Livelihood of Agricultural Households on the Coastal Regions of India</div><div class="j">Funded by the Ministry of Agriculture and Farmers Welfare, Government of India, jointly</div></li>
+  <li><div class="t">Rejuvenating Rice Fallow Land: An All-India Study Using Remote Sensing and GIS</div><div class="j">Funded by the Ministry of Agriculture and Farmers Welfare, Government of India, jointly</div></li>
+ </ol>
  <h3>Completed</h3>
- <ul class="plain">
-  <li>Projects funded by the Telangana State Council of Science and Technology (TSCOST).</li>
-  <li>Projects funded by the Department of Science and Technology (DST), Government of India.</li>
-  <li>Projects funded by the Planning Department, Government of Telangana.</li>
-  <li>Projects funded by various NGOs.</li>
- </ul>
- <p><span class="ph">Add project titles, your role (PI or Co-PI), and years for each</span></p>
+ <ol class="pubs">
+  <li><div class="t">SDG Report: chapter on &lsquo;Climate Action: Take Urgent Action to Combat Climate Change and Its Impacts&rsquo;</div><div class="j">Co-PI &middot; Planning Department, Government of Telangana &middot; 2021</div></li>
+  <li><div class="t">Mapping of Science and Technology Interventions in Achieving SDGs in Telangana State</div><div class="j">Co-PI &middot; Telangana State Council of Science and Technology (TSCOST) and DST, Government of India &middot; 2021, jointly</div></li>
+  <li><div class="t">Crop Diversification in Telangana: Problems, Perspectives and Policy</div><div class="j">PI &middot; Planning Department, Government of Telangana &middot; 2020, jointly</div></li>
+ </ol>
 </section>
 
 <section id="s-teaching">
@@ -214,14 +224,24 @@ ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
 <script>
 {
 const P=[
- ["Can Institutional Interventions be Profitable for Millet Farming in India's Rainfed Regions? Insights from MESR Models","Dayakar Peddi, Suresh Reddy and Revathi","Journal of Quantitative Economics","2024"],
- ["Adoption of organic soil fertility measures and their impact on farm outcomes: a case study of millet cultivators in India","Dayakar Peddi, Suresh Reddy and Revathi","Journal of the Asia Pacific Economy","2024"],
- ["Soil and Water Conservation Measures and Rainfed Agriculture in Telangana, India: Role of Community and Neighborhood Conservation Measures","Dayakar Peddi and K.S. Kavi Kumar","Land Use Policy","137: 107011, 2024"],
- ["Analysis of Irrigation Enhancement, Crop Diversification and Farm Profits: Evidence from Telangana State","Dayakar Peddi and B. Suresh Reddy","Review of Development and Change","28 (2): 189-206, 2023"],
- ["Climate Sensitivity of Major Crop Yields: Evidence from Telangana State, India","Dayakar Peddi and Rajeshwar","Journal of the Asia Pacific Economy","2023"],
- ["Adoption of Soil Conservation Measures: Evidence from Rain-Fed Watershed Areas of Telangana","Dayakar Peddi and K.S. Kavi Kumar","Ecology, Economy and Society: the INSEE Journal","4 (2): 95-117, 2021"],
- ["Farmers' Perceptions about Soil Erosion in Rainfed Areas of Telangana, India","Dayakar Peddi and K.S. Kavi Kumar","Journal of Public Affairs","e2374, 2020"],
- ["Climate and Weather Induced Agricultural Distress and Migration: Characteristics and Evidence","Dayakar Peddi, K.S. Kavi Kumar and Brinda Viswanathan","Productivity","60 (2): 126-135, 2019"]
+ ["Evaluating Seasonal Weather Risks on Cereal Yield Distributions in Southern India","Dayakar Peddi, Souryabrata Mohapatra, Dukhabandhu Sahoo and Kirtti Ranjan","Journal of Quantitative Economics","2025","10.1007/s40953-025-00448-8",["ABDC B","Q3","Scopus"]],
+ ["Can Institutional Interventions be Profitable for Millet Farming in India's Rainfed Regions? Insights from MESR Models","Dayakar Peddi, Suresh Reddy and Revathi","Journal of Quantitative Economics","2024","10.1007/s40953-024-00419-5",["ABDC B","Q3","Scopus"]],
+ ["Adoption of organic soil fertility measures and their impact on farm outcomes: a case study of millet cultivators in India","Dayakar Peddi, Suresh Reddy and Revathi","Journal of the Asia Pacific Economy","2024","10.1080/13547860.2024.2378530",["ABDC B","Q1","Scopus"]],
+ ["Soil and Water Conservation Measures and Rainfed Agriculture in Telangana, India: Role of Community and Neighborhood Conservation Measures","Dayakar Peddi and K.S. Kavi Kumar","Land Use Policy","137: 107011, 2024","10.1016/j.landusepol.2023.107011",["ABDC A","Q1","Scopus"]],
+ ["Analysis of Irrigation Enhancement, Crop Diversification and Farm Profits: Evidence from Telangana State","Dayakar Peddi and B. Suresh Reddy","Review of Development and Change","28 (2): 189-206, 2023","10.1177/09722661231221372",["UGC-CARE"]],
+ ["Climate Sensitivity of Major Crop Yields: Evidence from Telangana State, India","Dayakar Peddi and Rajeshwar","Journal of the Asia Pacific Economy","2023","10.1080/13547860.2023.2230007",["ABDC B","Q1","Scopus"]],
+ ["Adoption of Soil Conservation Measures: Evidence from Rain-Fed Watershed Areas of Telangana","Dayakar Peddi and K.S. Kavi Kumar","Ecology, Economy and Society: the INSEE Journal","4 (2): 95-117, 2021","10.37773/ees.v4i2.273",["Scopus"]],
+ ["Farmers' Perceptions about Soil Erosion in Rainfed Areas of Telangana, India","Dayakar Peddi and K.S. Kavi Kumar","Journal of Public Affairs","e2374, 2020","10.1002/pa.2374",["ABDC B","Q1","Scopus"]],
+ ["Climate and Weather Induced Agricultural Distress and Migration: Characteristics and Evidence","Dayakar Peddi, K.S. Kavi Kumar and Brinda Viswanathan","Productivity","60 (2): 126-135, 2019","10.32381/PROD.2019.60.02.2",["UGC-CARE"]]
+];
+const R=[
+ ["Quantifying the impact of soil erosion and salinity on agricultural productivity in India","Dayakar Peddi","Land Degradation & Development","under review"],
+ ["Examining Climate Trends, Farmers' Perspectives and Local Adaptation Strategies: A Study of Smallholder Farmers in a Rainfed Region of India","Dayakar Peddi, with co-authors","Regional Environmental Change","submitted"]
+];
+const MD=[
+ ["Revitalizing India's agriculture: Sustainable growth towards Viksit Bharat 2047","P. Dayakar","MEDC Economic Digest, Maharashtra Economic Development Council","November 2024","https://www.medcindia.com/economic-digest.php"],
+ ["Hyderabad's dying lakes: A wake-up call for urban reform","P. Dayakar, A. Mitra and S. Mohapatra","The Hans India","5 March 2024","https://www.thehansindia.com/hans/opinion/news-analysis/hyderabads-dying-lakes-a-wake-up-call-for-urban-reform-950942"],
+ ["Higher education: A crisis unfolding","P. Dayakar and A. Tiwary","Deccan Herald","9 March 2024","https://www.deccanherald.com/opinion/higher-education-a-crisis-unfolding-3439221"]
 ];
 const W=[
  ["Do Institutional Interventions Matter in Farm Profits? Evidence from Rainfed Agriculture Systems in Telangana, India","Dayakar Peddi, B. Suresh Reddy and E. Revathi","CESS Working Paper No. 145","January 2024"],
@@ -242,8 +262,10 @@ const T=[
  ["2019","Panel discussion on climate change and Indian agriculture, Tenth Biennial INSEE Conference, CESS Hyderabad"]
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const list=(a,doi)=>a.map((p,i)=>`<li><div class="t"><span class="n">[${a.length-i}]</span> ${e(p[0])}${doi?' <span class="tag todo" title="Add DOI link">DOI</span>':''}</div><div class="a">${e(p[1])}</div><div class="j"><i>${e(p[2])}</i>${p[3]?', '+e(p[3]):''}</div></li>`).join('');
-document.getElementById('pubs').innerHTML=list(P,true);
+const list=a=>a.map((p,i)=>`<li><div class="t"><span class="n">[${a.length-i}]</span> ${e(p[0])}${p[4]?` <a class="tag" href="${e(p[4].startsWith('http')?p[4]:'https://doi.org/'+p[4])}">${p[4].startsWith('http')?'Read':'DOI'}</a>`:''}${(p[5]||[]).map(t=>` <span class="rk">${e(t)}</span>`).join('')}</div><div class="a">${e(p[1])}</div><div class="j"><i>${e(p[2])}</i>${p[3]?', '+e(p[3]):''}</div></li>`).join('');
+document.getElementById('pubs').innerHTML=list(P);
+document.getElementById('rev').innerHTML=list(R);
+document.getElementById('media').innerHTML=list(MD);
 document.getElementById('wps').innerHTML=list(W);
 document.getElementById('mono').innerHTML=list(M);
 document.getElementById('pb').innerHTML=list(B);
@@ -254,7 +276,7 @@ const step=d=>feed.scrollBy({left:d*(feed.firstElementChild.offsetWidth+14),beha
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 feed.tabIndex=0;feed.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1)});
-const ids=['bio','publications','working-papers','projects','teaching','talks','contact'];
+const ids=['bio','publications','working-papers','media','projects','teaching','talks','contact'];
 const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'bio';
  for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id==='s-'+id);
  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id);
