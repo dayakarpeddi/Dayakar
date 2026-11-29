@@ -65,6 +65,11 @@ ol.pubs{list-style:none;padding:0;margin:0}
 .pubs .j{font-size:14px;margin-top:2px}.pubs .j i{color:var(--ink)}
 .tag{display:inline-block;font:600 11px/1 Inter,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:3px;padding:4px 6px;margin-left:6px;vertical-align:2px;text-decoration:none}
 .rk{display:inline-block;font:500 11px/1 Inter,sans-serif;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:4px 6px;margin-left:4px;vertical-align:2px}
+.figbox{display:inline}.figbox summary{display:inline-block;cursor:pointer;list-style:none;margin-left:6px}.figbox summary::-webkit-details-marker{display:none}
+.figbox[open] summary{background:var(--acc);color:var(--bg)}
+.figbox figure{margin:12px 0 4px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.figbox img{display:block;width:100%;height:auto;border-radius:4px}
+.figbox figcaption{font:13.5px/1.45 Inter,sans-serif;color:#5d6766;margin-top:8px}
 .tag.todo{color:var(--ph);border-color:var(--ph);border-style:dashed}
 ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
 .yr{color:var(--acc);font-weight:700;margin-right:8px}
@@ -298,7 +303,7 @@ const P=[
  ["Evaluating Seasonal Weather Risks on Cereal Yield Distributions in Southern India","Dayakar Peddi, Souryabrata Mohapatra, Dukhabandhu Sahoo and Kirtti Ranjan","Journal of Quantitative Economics","2025","10.1007/s40953-025-00448-8",["ABDC B","Q3","Scopus"]],
  ["Can Institutional Interventions be Profitable for Millet Farming in India's Rainfed Regions? Insights from MESR Models","Dayakar Peddi, Suresh Reddy and Revathi","Journal of Quantitative Economics","2024","10.1007/s40953-024-00419-5",["ABDC B","Q3","Scopus"]],
  ["Adoption of organic soil fertility measures and their impact on farm outcomes: a case study of millet cultivators in India","Dayakar Peddi, Suresh Reddy and Revathi","Journal of the Asia Pacific Economy","2024","10.1080/13547860.2024.2378530",["ABDC B","Q1","Scopus"]],
- ["Soil and Water Conservation Measures and Rainfed Agriculture in Telangana, India: Role of Community and Neighborhood Conservation Measures","Dayakar Peddi and K.S. Kavi Kumar","Land Use Policy","137: 107011, 2024","10.1016/j.landusepol.2023.107011",["ABDC A","Q1","Scopus"]],
+ ["Soil and Water Conservation Measures and Rainfed Agriculture in Telangana, India: Role of Community and Neighborhood Conservation Measures","Dayakar Peddi and K.S. Kavi Kumar","Land Use Policy","137: 107011, 2024","10.1016/j.landusepol.2023.107011",["ABDC A","Q1","Scopus"],["figures/land-use-policy-2024.png","Impact of soil and water conservation adoption measures on farm profit: propensity score distributions for all-crops profit and paddy profit."]],
  ["Analysis of Irrigation Enhancement, Crop Diversification and Farm Profits: Evidence from Telangana State","Dayakar Peddi and B. Suresh Reddy","Review of Development and Change","28 (2): 189-206, 2023","10.1177/09722661231221372",["UGC-CARE"]],
  ["Climate Sensitivity of Major Crop Yields: Evidence from Telangana State, India","Dayakar Peddi and Rajeshwar","Journal of the Asia Pacific Economy","2023","10.1080/13547860.2023.2230007",["ABDC B","Q1","Scopus"]],
  ["Adoption of Soil Conservation Measures: Evidence from Rain-Fed Watershed Areas of Telangana","Dayakar Peddi and K.S. Kavi Kumar","Ecology, Economy and Society: the INSEE Journal","4 (2): 95-117, 2021","10.37773/ees.v4i2.273",["Scopus"]],
@@ -342,7 +347,7 @@ const hl=(t,q)=>{const x=e(t);if(!q)return x;const i=x.toLowerCase().indexOf(e(q
 const renderPubs=()=>{const q=$('q').value.trim();const ql=q.toLowerCase();
  const rows=P.map((p,i)=>[p,P.length-i]).filter(([p])=>(!ql||(p[0]+' '+p[1]+' '+p[2]+' '+p[3]).toLowerCase().includes(ql)));
  $('count').textContent=rows.length===P.length?`${P.length} journal articles`:`Showing ${rows.length} of ${P.length} journal articles`;
- $('pubs').innerHTML=rows.length?rows.map(([p,n])=>`<li class="rv in"><div class="t"><span class="n">[${n}]</span> ${hl(p[0],q)} <a class="tag" href="https://doi.org/${e(p[4])}">DOI</a></div><div class="a">${hl(p[1],q)}</div><div class="j"><i>${hl(p[2],q)}</i>, ${e(p[3])}</div></li>`).join(''):'<li class="empty">No publications match. Try another word or filter.</li>'};
+ $('pubs').innerHTML=rows.length?rows.map(([p,n])=>`<li class="rv in"><div class="t"><span class="n">[${n}]</span> ${hl(p[0],q)} <a class="tag" href="https://doi.org/${e(p[4])}">DOI</a></div>${p[6]?`<details class="figbox"><summary class="tag">Figure</summary><figure><a href="${e(p[6][0])}"><img src="${e(p[6][0])}" alt="${e(p[6][1])}" loading="lazy"></a><figcaption>${e(p[6][1])}</figcaption></figure></details>`:''}<div class="a">${hl(p[1],q)}</div><div class="j"><i>${hl(p[2],q)}</i>, ${e(p[3])}</div></li>`).join(''):'<li class="empty">No publications match. Try another word or filter.</li>'};
 $('q').addEventListener('input',renderPubs);
 renderPubs();
 document.getElementById('rev').innerHTML=list(R);
