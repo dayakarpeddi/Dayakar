@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayakar Peddi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, personal; the academic homepage as a tidy research notebook.
+   IDEA: a typewritten CV card pinned beside an open notebook of work.
+   PICTURE: portrait card in the sidebar plus a research-interest wheel on the bio page.
+   COLOUR and TYPE: white paper, near-black ink, deep teal accent from field/soil tones; Courier Prime with Inter for small UI.
+   LAYOUT: fixed left sidebar (profile + navigation), one reading column on the right; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1716);--side:light-dark(#fbfcfc,#121d1c);--ink:light-dark(#1b1f1f,#e6eceb);
+--mute:light-dark(#6b7473,#93a09e);--line:light-dark(#e3e8e7,#24302f);--acc:light-dark(#1f7f7a,#5cc2bb);
+--tint:light-dark(#e3f1f0,#173533);--card:light-dark(#f7f9f9,#152120);--ph:light-dark(#b3541e,#f0a36b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Courier Prime","Courier New",monospace;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:24px 18px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
+.photo{aspect-ratio:1/1.1;border-radius:6px;background:linear-gradient(160deg,var(--tint),var(--acc));display:grid;place-items:center;color:#fff;font:700 64px/1 "Courier Prime",monospace;position:relative;overflow:hidden}
+.photo small{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:12px/1.3 Inter,sans-serif;opacity:.9}
+.name{font-weight:700;font-size:21px;text-align:center;margin:14px 0 4px}
+.role{text-align:center;font-size:13.5px;color:var(--mute);line-height:1.45}
+.icons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 18px}
+.icons a{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-decoration:none;font:700 13px/1 Inter,sans-serif;position:relative}
+.icons a.todo{background:transparent;color:var(--mute);border:1.5px dashed var(--mute)}
+.icons a:focus-visible,nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:14.5px;min-height:44px;border-left:3px solid transparent}
+nav a svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+nav a.on{background:var(--tint);border-left-color:var(--acc);font-weight:700;color:var(--acc)}
+.foot{margin-top:auto;padding-top:18px;font:12px/1.5 Inter,sans-serif;color:var(--mute)}
+main{padding:clamp(24px,4vw,48px) clamp(18px,4vw,56px);max-width:1000px}
+section{display:none}section.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}}
+h1{font-size:clamp(28px,3.6vw,36px);line-height:1.1;margin:0 0 18px;text-wrap:balance}
+h2{font-size:22px;margin:36px 0 14px;padding-left:12px;border-left:3px solid var(--ink);line-height:1.2}
+h2:first-child{margin-top:0}
+.bio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:start}
+.bio p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.wheel{max-width:340px;margin:auto}.wheel h3{text-align:center;font:600 12px/1 Inter,sans-serif;letter-spacing:.04em;color:var(--mute);margin:6px 0 10px}
+.wheel svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.fact b{display:block;font-size:15px}.fact span{color:var(--mute);font-size:14px}
+.ph{color:var(--ph);font:italic 13.5px/1.5 Inter,sans-serif;border:1px dashed var(--ph);border-radius:4px;padding:2px 8px;display:inline-block}
+.feed{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px}
+.feed article{flex:0 0 min(280px,80%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--mute);padding:16px;border-radius:2px}
+.feed article a{font-size:15.5px;text-decoration:none;line-height:1.4;display:block;margin-bottom:8px}
+.feed article small{color:var(--mute);font-size:13px}
+.feednav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.feednav button{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+ol.pubs{list-style:none;padding:0;margin:0}
+.pubs li{padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.pubs .t{font-size:16.5px;line-height:1.45}
+.pubs .n{color:var(--mute)}
+.pubs .a{color:var(--mute);font-size:14px;margin-top:6px}
+.pubs .j{font-size:14px;margin-top:2px}.pubs .j i{color:var(--ink)}
+.tag{display:inline-block;font:600 11px/1 Inter,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:3px;padding:4px 6px;margin-left:6px;vertical-align:2px;text-decoration:none}
+.tag.todo{color:var(--ph);border-color:var(--ph);border-style:dashed}
+ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
+.yr{color:var(--acc);font-weight:700;margin-right:8px}
+.note{background:var(--tint);border-radius:6px;padding:12px 16px;font:14px/1.55 Inter,sans-serif;margin-bottom:26px}
+@media(max-width:820px){.bio{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .wrap{grid-template-columns:1fr}
+ aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .top{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+ .photo{font-size:40px}.photo small{display:none}
+ .name,.role{text-align:left}.name{margin-top:0}
+ .icons{justify-content:flex-start;margin:12px 0}
+ nav{flex-direction:row;overflow-x:auto;gap:4px}nav a{flex:none;border-left:0;border-bottom:3px solid transparent}nav a.on{border-bottom-color:var(--acc)}
+ .foot{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+ <div class="top">
+  <div class="photo" title="Replace with your photo">DP<small>Add your photo here</small></div>
+  <div>
+   <div class="name">Dayakar Peddi</div>
+   <div class="role">Assistant Professor<br>Agro Economic Research Centre<br>Gokhale Institute of Politics and Economics, Pune</div>
+   <div class="icons">
+    <a class="todo" href="#contact" title="Email: add your address">@</a>
+    <a class="todo" href="#contact" title="CV: add a link to your CV">CV</a>
+    <a class="todo" href="#contact" title="Google Scholar: add your profile link">GS</a>
+    <a class="todo" href="#contact" title="ORCID: add your iD">iD</a>
+    <a class="todo" href="#contact" title="LinkedIn: add your profile link">in</a>
+    <a href="https://gipe.ac.in/faculty/dr-dayakar-peddi" title="GIPE faculty profile">GIPE</a>
+   </div>
+  </div>
+ </div>
+ <nav id="nav">
+  <a href="#bio"><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-5 6-5s6 1.7 6 5"/></svg>Bio</a>
+  <a href="#publications"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z"/><path d="M5 7h6M5 10h6M5 13h4"/></svg>Publications</a>
+  <a href="#working-papers"><svg viewBox="0 0 16 16"><path d="M4 2h9v13H4z"/><path d="M2 4v11h9"/><path d="M6 6h5M6 9h5"/></svg>Working Papers</a>
+  <a href="#projects"><svg viewBox="0 0 16 16"><path d="M1 4h5l1.5 2H15v8H1z"/></svg>Projects</a>
+  <a href="#teaching"><svg viewBox="0 0 16 16"><path d="M1 5l7-3 7 3-7 3z"/><path d="M4 7v4c2 1.5 6 1.5 8 0V7"/></svg>Teaching</a>
+  <a href="#talks"><svg viewBox="0 0 16 16"><rect x="5" y="1" width="6" height="9" rx="3"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg>Presentations</a>
+  <a href="#contact"><svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="1"/><path d="M1 4l7 5 7-5"/></svg>Contact</a>
+ </nav>
+ <div class="foot">Last updated: November 2026</div>
+</aside>
+
+<main>
+<section id="s-bio">
+ <h1>Hello and welcome!</h1>
+ <div class="bio">
+  <div>
+   <p>I am an Assistant Professor at the Agro Economic Research Centre (AERC), Gokhale Institute of Politics and Economics (GIPE), Pune. I completed my PhD in Economics, specialising in environmental economics, at the Madras School of Economics, Chennai, and hold an M.A. in Applied Economics from Pondicherry Central University.</p>
+   <p>My research is in applied economics, with a focus on the environment, ecosystem services, agriculture and land degradation. My recent work studies soil and water conservation, millet-based farming systems, crop diversification and the climate sensitivity of crop yields, mostly in rainfed regions of Telangana.</p>
+   <p>Before joining GIPE, I was an Assistant Professor at the Centre for Economic and Social Studies (CESS), Hyderabad, an ICSSR institute, and a Research Associate at the Madras School of Economics. I have five years of teaching experience in microeconomics, mathematical economics, applied econometrics and environmental economics.</p>
+   <p>I am always open to new ideas and collaborations. Please feel free to get in touch.</p>
+  </div>
+  <div class="wheel">
+   <h3>RESEARCH INTERESTS</h3>
+   <svg viewBox="0 0 300 300" role="img" aria-label="Research interests: environmental economics, environmental valuation, agricultural economics, land degradation, around applied economics">
+    <circle cx="150" cy="150" r="140" fill="var(--tint)"/>
+    <g stroke="var(--bg)" stroke-width="3"><line x1="51" y1="51" x2="249" y2="249"/><line x1="249" y1="51" x2="51" y2="249"/></g>
+    <circle cx="150" cy="150" r="52" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.5"/>
+    <g font-family="Courier Prime,monospace" text-anchor="middle" fill="var(--acc)" font-size="12.5">
+     <text x="150" y="48">Environmental</text><text x="150" y="63">Economics</text>
+     <text x="244" y="146">Agricultural</text><text x="244" y="161">Economics</text>
+     <text x="150" y="243">Land</text><text x="150" y="258">Degradation</text>
+     <text x="56" y="146">Environmental</text><text x="56" y="161">Valuation</text>
+    </g>
+    <g font-family="Courier Prime,monospace" text-anchor="middle" fill="var(--ink)" font-weight="700" font-size="14"><text x="150" y="146">Applied</text><text x="150" y="163">Economics</text></g>
+   </svg>
+  </div>
+ </div>
+ <h2>Recent work</h2>
+ <div class="feed" id="feed"></div>
+ <div class="feednav"><button type="button" id="prev" aria-label="Previous">&lsaquo;</button><button type="button" id="next" aria-label="Next">&rsaquo;</button></div>
+ <h2>Education and positions</h2>
+ <div class="facts">
+  <div class="fact"><b>Ph.D. in Economics</b><span>Madras School of Economics, Chennai (environmental economics)</span></div>
+  <div class="fact"><b>M.A. in Applied Economics</b><span>Pondicherry Central University, Puducherry</span></div>
+  <div class="fact"><b>Assistant Professor, AERC</b><span>Gokhale Institute of Politics and Economics, Pune (current)</span></div>
+  <div class="fact"><b>Assistant Professor</b><span>Centre for Economic and Social Studies (CESS), Hyderabad</span></div>
+  <div class="fact"><b>Research Associate</b><span>Madras School of Economics, Chennai</span></div>
+ </div>
+</section>
+
+<section id="s-publications">
+ <h2>Publications</h2>
+ <p class="note">Each paper has a dashed <span class="tag todo">DOI</span> button. Replace it with the article's DOI link, and add an abstract if you like.</p>
+ <ol class="pubs" id="pubs"></ol>
+</section>
+
+<section id="s-working-papers">
+ <h2>Working Papers</h2>
+ <ol class="pubs" id="wps"></ol>
+ <h2>Monograph</h2>
+ <ol class="pubs" id="mono"></ol>
+ <h2>Policy Brief</h2>
+ <ol class="pubs" id="pb"></ol>
+</section>
+
+<section id="s-projects">
+ <h2>Projects</h2>
+ <h3>Ongoing</h3>
+ <ul class="plain"><li>Research projects funded by the Ministry of Agriculture &amp; Farmers Welfare, Government of India, at AERC, GIPE. <span class="ph">Add project titles and years</span></li></ul>
+ <h3>Completed</h3>
+ <ul class="plain">
+  <li>Projects funded by the Telangana State Council of Science and Technology (TSCOST).</li>
+  <li>Projects funded by the Department of Science and Technology (DST), Government of India.</li>
+  <li>Projects funded by the Planning Department, Government of Telangana.</li>
+  <li>Projects funded by various NGOs.</li>
+ </ul>
+ <p><span class="ph">Add project titles, your role (PI or Co-PI), and years for each</span></p>
+</section>
+
+<section id="s-teaching">
+ <h2>Teaching</h2>
+ <p>I have five years of teaching experience. Courses taught:</p>
+ <div class="facts">
+  <div class="fact"><b>Microeconomics</b><span class="ph">Add level, institution, year</span></div>
+  <div class="fact"><b>Mathematical Economics</b><span class="ph">Add level, institution, year</span></div>
+  <div class="fact"><b>Applied Econometrics</b><span class="ph">Add level, institution, year</span></div>
+  <div class="fact"><b>Environmental Economics</b><span class="ph">Add level, institution, year</span></div>
+ </div>
+</section>
+
+<section id="s-talks">
+ <h2>Conference and Seminar Presentations</h2>
+ <ul class="plain" id="talks"></ul>
+</section>
+
+<section id="s-contact">
+ <h2>Contact</h2>
+ <p>Agro Economic Research Centre (AERC)<br>Gokhale Institute of Politics and Economics<br>Pune, Maharashtra, India</p>
+ <ul class="plain">
+  <li>Email: <span class="ph">Add your email address</span></li>
+  <li>CV: <span class="ph">Add a link to your CV (PDF)</span></li>
+  <li>Google Scholar: <span class="ph">Add your profile link</span></li>
+  <li>ORCID: <span class="ph">Add your ORCID iD</span></li>
+  <li>LinkedIn: <span class="ph">Add your profile link (optional)</span></li>
+  <li>Institutional profile: <a href="https://gipe.ac.in/faculty/dr-dayakar-peddi">gipe.ac.in/faculty/dr-dayakar-peddi</a></li>
+ </ul>
+</section>
+</main>
+</div>
+
+<script>
+{
+const P=[
+ ["Can Institutional Interventions be Profitable for Millet Farming in India's Rainfed Regions? Insights from MESR Models","Dayakar Peddi, Suresh Reddy and Revathi","Journal of Quantitative Economics","2024"],
+ ["Adoption of organic soil fertility measures and their impact on farm outcomes: a case study of millet cultivators in India","Dayakar Peddi, Suresh Reddy and Revathi","Journal of the Asia Pacific Economy","2024"],
+ ["Soil and Water Conservation Measures and Rainfed Agriculture in Telangana, India: Role of Community and Neighborhood Conservation Measures","Dayakar Peddi and K.S. Kavi Kumar","Land Use Policy","137: 107011, 2024"],
+ ["Analysis of Irrigation Enhancement, Crop Diversification and Farm Profits: Evidence from Telangana State","Dayakar Peddi and B. Suresh Reddy","Review of Development and Change","28 (2): 189-206, 2023"],
+ ["Climate Sensitivity of Major Crop Yields: Evidence from Telangana State, India","Dayakar Peddi and Rajeshwar","Journal of the Asia Pacific Economy","2023"],
+ ["Adoption of Soil Conservation Measures: Evidence from Rain-Fed Watershed Areas of Telangana","Dayakar Peddi and K.S. Kavi Kumar","Ecology, Economy and Society: the INSEE Journal","4 (2): 95-117, 2021"],
+ ["Farmers' Perceptions about Soil Erosion in Rainfed Areas of Telangana, India","Dayakar Peddi and K.S. Kavi Kumar","Journal of Public Affairs","e2374, 2020"],
+ ["Climate and Weather Induced Agricultural Distress and Migration: Characteristics and Evidence","Dayakar Peddi, K.S. Kavi Kumar and Brinda Viswanathan","Productivity","60 (2): 126-135, 2019"]
+];
+const W=[
+ ["Do Institutional Interventions Matter in Farm Profits? Evidence from Rainfed Agriculture Systems in Telangana, India","Dayakar Peddi, B. Suresh Reddy and E. Revathi","CESS Working Paper No. 145","January 2024"],
+ ["Farmer's Perception on Soil Erosion in Rain-fed Watershed Areas of Telangana, India","Dayakar Peddi and K.S. Kavi Kumar","MSE Working Paper No. 180/2019","April 2019"],
+ ["Cost of Land Degradation in India","Dayakar Peddi","MSE Working Paper No. 163/2017","April 2017"]
+];
+const M=[["An Assessment of Millet-Based Agro-Biodiversity Systems Enriched with A Mix of Modern and Traditional Ecological Packages","Revathi Ellanki, B. Suresh Reddy and P. Dayakar","CESS Monograph No. 57","March 2024"]];
+const B=[["Decentralized Paddy Procurement System during COVID 19: Ground Level Anomalies in Telangana","E. Revathi and Dayakar Peddi","CESS Policy Brief Series No. 11","March 2020"]];
+const T=[
+ ["2024","National Seminar on Vikasit Bharat@2047, Central University of Karnataka, Kalaburagi"],
+ ["2023","18th Annual Conference on Economic Growth and Development, ISI Delhi"],
+ ["2022","Second Biennial Conference on Development and SDGs, IGIDR Mumbai (joint)"],
+ ["2022","82nd Annual Conference of the Indian Society of Agricultural Economics, Imphal (joint)"],
+ ["2022","11th Congress of the Asian Association of Environmental and Resource Economics, UEH University, Vietnam"],
+ ["2021","26th Annual Conference of the European Association of Environmental and Resource Economists, Berlin (online)"],
+ ["2021","65th Annual Conference of the Australasian Agricultural and Resource Economics Society, Sydney (online)"],
+ ["2021","6th International Conference on South Asian Economic Development, South Asian University, Delhi"],
+ ["2019","Panel discussion on climate change and Indian agriculture, Tenth Biennial INSEE Conference, CESS Hyderabad"]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list=(a,doi)=>a.map((p,i)=>`<li><div class="t"><span class="n">[${a.length-i}]</span> ${e(p[0])}${doi?' <span class="tag todo" title="Add DOI link">DOI</span>':''}</div><div class="a">${e(p[1])}</div><div class="j"><i>${e(p[2])}</i>${p[3]?', '+e(p[3]):''}</div></li>`).join('');
+document.getElementById('pubs').innerHTML=list(P,true);
+document.getElementById('wps').innerHTML=list(W);
+document.getElementById('mono').innerHTML=list(M);
+document.getElementById('pb').innerHTML=list(B);
+document.getElementById('talks').innerHTML=T.map(t=>`<li><span class="yr">${e(t[0])}</span>${e(t[1])}</li>`).join('');
+const feed=document.getElementById('feed');
+feed.innerHTML=P.slice(0,6).map(p=>`<article><a href="#publications">${e(p[0])}</a><small>${e(p[1])}<br><i>${e(p[2])}</i>, ${e(p[3].slice(-4))}</small></article>`).join('');
+const step=d=>feed.scrollBy({left:d*(feed.firstElementChild.offsetWidth+14),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+feed.tabIndex=0;feed.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1)});
+const ids=['bio','publications','working-papers','projects','teaching','talks','contact'];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'bio';
+ for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id==='s-'+id);
+ for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id);
+ window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
