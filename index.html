@@ -234,6 +234,7 @@ mark{background:light-dark(#d8efe9,#1f4a45);color:inherit;border-radius:2px}
  <p class="count" id="count"></p>
  <ol class="pubs" id="pubs"></ol>
  <h2>Under Preparation</h2>
+ <p class="count">Working titles</p>
  <ol class="pubs" id="rev"></ol>
 </section>
 
@@ -311,8 +312,12 @@ const P=[
  ["Climate and Weather Induced Agricultural Distress and Migration: Characteristics and Evidence","Dayakar Peddi, K.S. Kavi Kumar and Brinda Viswanathan","Productivity","60 (2): 126-135, 2019","10.32381/PROD.2019.60.02.2",["UGC-CARE"]]
 ];
 const R=[
- ["Quantifying the impact of soil erosion and salinity on agricultural productivity in India","Dayakar Peddi"],
- ["Examining Climate Trends, Farmers' Perspectives and Local Adaptation Strategies: A Study of Smallholder Farmers in a Rainfed Region of India","Dayakar Peddi, with co-authors"]
+ ["From Crops to Allied Activities: Gendered Impact of Droughts on Employment and Distributional",""],
+ ["Perceived rainfall and temperature stress, observed climate trends and differentiated adaptation among farmers in semi-arid Telangana, India",""],
+ ["Eroding Productivity, Rising Costs: Economic and Causal Impact of Land Degradation in Indian Agriculture",""],
+ ["Land Degradation and Climate Risks: Economic Consequences across Indian States",""],
+ ["Intergenerational Dynamics of Household Educational Investment: Causal Evidence from Panel Data in India",""],
+ ["Does Digitalisation Pay Indian Farmers? Evidence from the Nationally Representative Survey",""]
 ];
 const MD=[
  ["Grim economics of exam leaks","D. Peddi and A. Tiwary","The Hindu BusinessLine","23 July 2026","https://www.thehindubusinessline.com/opinion/grim-economics-of-exam-leaks/article71254582.ece"],
@@ -341,7 +346,7 @@ const T=[
  ["2019","Panel discussion on climate change and Indian agriculture, Tenth Biennial INSEE Conference, CESS Hyderabad"]
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const list=a=>a.map((p,i)=>`<li><div class="t"><span class="n">[${a.length-i}]</span> ${e(p[0])}${p[4]?` <a class="tag" href="${e(p[4].startsWith('http')?p[4]:'https://doi.org/'+p[4])}">${p[4].startsWith('http')?'Read':'DOI'}</a>`:''}${(p[5]||[]).map(t=>` <span class="rk">${e(t)}</span>`).join('')}</div><div class="a">${e(p[1])}</div>${p[2]?`<div class="j"><i>${e(p[2])}</i>${p[3]?', '+e(p[3]):''}</div>`:''}</li>`).join('');
+const list=a=>a.map((p,i)=>`<li><div class="t"><span class="n">[${a.length-i}]</span> ${e(p[0])}${p[4]?` <a class="tag" href="${e(p[4].startsWith('http')?p[4]:'https://doi.org/'+p[4])}">${p[4].startsWith('http')?'Read':'DOI'}</a>`:''}${(p[5]||[]).map(t=>` <span class="rk">${e(t)}</span>`).join('')}</div>${p[1]?`<div class="a">${e(p[1])}</div>`:''}${p[2]?`<div class="j"><i>${e(p[2])}</i>${p[3]?', '+e(p[3]):''}</div>`:''}</li>`).join('');
 const $=id=>document.getElementById(id);
 const hl=(t,q)=>{const x=e(t);if(!q)return x;const i=x.toLowerCase().indexOf(e(q).toLowerCase());return i<0?x:x.slice(0,i)+'<mark>'+x.slice(i,i+e(q).length)+'</mark>'+x.slice(i+e(q).length)};
 const renderPubs=()=>{const q=$('q').value.trim();const ql=q.toLowerCase();
