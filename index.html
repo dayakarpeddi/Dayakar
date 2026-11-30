@@ -103,13 +103,13 @@ ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:10px}
 .cta a{font:500 14px/1 Inter,sans-serif;text-decoration:none;padding:11px 16px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center;transition:background .2s,transform .2s,color .2s}
 .cta a.pri{background:#fff;color:#0f3f3c}.cta a.pri:hover{background:#e6f4f1;transform:translateY(-1px)}
 .cta a.sec{color:#fff;border:1px solid rgba(255,255,255,.45)}.cta a.sec:hover{background:rgba(255,255,255,.12)}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
 .stat{color:#fff;text-decoration:none;padding:4px 14px;border-left:1px solid rgba(255,255,255,.18);transition:opacity .2s}
 .stat:first-child{border-left:0;padding-left:0}
 .stat:hover b{color:#bfeee4}.stat{transition:background .2s}.stat:hover{background:rgba(255,255,255,.06)}
 .stat b{display:block;font:600 clamp(26px,3vw,34px)/1 "Source Serif 4",Georgia,serif;transition:color .2s}
 .stat span{display:block;margin-top:6px;font:500 12.5px/1.35 Inter,sans-serif;color:rgba(255,255,255,.72)}
-@media(max-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.stat:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.stat:nth-child(3){border-left:0;padding-left:0}}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .pubs li{position:relative;padding:14px 16px 16px;margin:0 0 10px;border:1px solid transparent;border-bottom-color:var(--line);border-radius:8px;transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
@@ -175,7 +175,7 @@ mark{background:light-dark(#d8efe9,#1f4a45);color:inherit;border-radius:2px}
  <nav id="nav">
   <a href="#bio"><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-5 6-5s6 1.7 6 5"/></svg>Bio</a>
   <a href="#publications"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z"/><path d="M5 7h6M5 10h6M5 13h4"/></svg>Publications</a>
-  <a href="#working-papers"><svg viewBox="0 0 16 16"><path d="M4 2h9v13H4z"/><path d="M2 4v11h9"/><path d="M6 6h5M6 9h5"/></svg>Working Papers</a>
+  <a href="#reports"><svg viewBox="0 0 16 16"><path d="M4 2h9v13H4z"/><path d="M2 4v11h9"/><path d="M6 6h5M6 9h5"/></svg>Monograph and Policy Brief</a>
   <a href="#media"><svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="1"/><path d="M4 5h8M4 8h8M4 11h5"/></svg>Media</a>
   <a href="#projects"><svg viewBox="0 0 16 16"><path d="M1 4h5l1.5 2H15v8H1z"/></svg>Projects</a>
   <a href="#teaching"><svg viewBox="0 0 16 16"><path d="M1 5l7-3 7 3-7 3z"/><path d="M4 7v4c2 1.5 6 1.5 8 0V7"/></svg>Teaching</a>
@@ -249,9 +249,7 @@ mark{background:light-dark(#d8efe9,#1f4a45);color:inherit;border-radius:2px}
  <ol class="pubs" id="rev"></ol>
 </section>
 
-<section id="s-working-papers">
- <h2>Working Papers</h2>
- <ol class="pubs" id="wps"></ol>
+<section id="s-reports">
  <h2>Monograph</h2>
  <ol class="pubs" id="mono"></ol>
  <h2>Policy Brief</h2>
@@ -338,11 +336,6 @@ const MD=[
  ["Higher education: A crisis unfolding","P. Dayakar and A. Tiwary","Deccan Herald","9 March 2024","https://www.deccanherald.com/opinion/higher-education-a-crisis-unfolding-3439221"],
  ["Hyderabad's dying lakes: A wake-up call for urban reform","P. Dayakar, A. Mitra and S. Mohapatra","The Hans India","5 March 2024","https://www.thehansindia.com/hans/opinion/news-analysis/hyderabads-dying-lakes-a-wake-up-call-for-urban-reform-950942"]
 ];
-const W=[
- ["Do Institutional Interventions Matter in Farm Profits? Evidence from Rainfed Agriculture Systems in Telangana, India","Dayakar Peddi, B. Suresh Reddy and E. Revathi","CESS Working Paper No. 145","January 2024"],
- ["Farmer's Perception on Soil Erosion in Rain-fed Watershed Areas of Telangana, India","Dayakar Peddi and K.S. Kavi Kumar","MSE Working Paper No. 180/2019","April 2019"],
- ["Cost of Land Degradation in India","Dayakar Peddi","MSE Working Paper No. 163/2017","April 2017"]
-];
 const M=[["An Assessment of Millet-Based Agro-Biodiversity Systems Enriched with A Mix of Modern and Traditional Ecological Packages","Revathi Ellanki, B. Suresh Reddy and P. Dayakar","CESS Monograph No. 57","March 2024"]];
 const B=[["Decentralized Paddy Procurement System during COVID 19: Ground Level Anomalies in Telangana","E. Revathi and Dayakar Peddi","CESS Policy Brief Series No. 11","March 2020"]];
 const T=[
@@ -373,7 +366,6 @@ $('pubs').addEventListener('click',async ev=>{const b=ev.target.closest('button'
 renderPubs();
 document.getElementById('rev').innerHTML=list(R);
 document.getElementById('media').innerHTML=list(MD);
-document.getElementById('wps').innerHTML=list(W);
 document.getElementById('mono').innerHTML=list(M);
 document.getElementById('pb').innerHTML=list(B);
 document.getElementById('talks').innerHTML=T.map(t=>`<li><span class="yr">${e(t[0])}</span>${e(t[1])}</li>`).join('');
@@ -385,7 +377,7 @@ document.getElementById('next').onclick=()=>step(1);
 feed.tabIndex=0;feed.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1)});
 const reduce=true;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // stats with count-up
-const ST=[[P.length,'Journal articles','publications'],[W.length+M.length+B.length,'Working papers','working-papers'],[MD.length,'Media articles','media'],[8,'Research projects','projects'],[T.length,'Conference talks','talks']];
+const ST=[[P.length,'Journal articles','publications'],[MD.length,'Media articles','media'],[8,'Research projects','projects'],[T.length,'Conference talks','talks']];
 $('stats').innerHTML=ST.map(s=>`<a class="stat" href="#${s[2]}"><b data-n="${s[0]}">${rm?s[0]:0}</b><span>${e(s[1])}</span></a>`).join('');
 const countUp=()=>{if(rm)return;setTimeout(()=>{for(const b of document.querySelectorAll('.stat b'))b.textContent=b.dataset.n},1400);for(const b of document.querySelectorAll('.stat b')){const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
 // scroll reveal
@@ -395,7 +387,7 @@ const reveal=sec=>{let i=0;for(const el of sec.querySelectorAll('.pubs li:not(.i
 // feed autoplay
 let hov=false;feed.addEventListener('mouseenter',()=>hov=true);feed.addEventListener('mouseleave',()=>hov=false);
 if(!reduce)setInterval(()=>{if(hov||!$('s-bio').classList.contains('on'))return;const end=feed.scrollLeft+feed.clientWidth>=feed.scrollWidth-4;end?feed.scrollTo({left:0,behavior:'smooth'}):step(1)},4500);
-const ids=['bio','publications','working-papers','media','projects','teaching','talks','contact'];
+const ids=['bio','publications','reports','media','projects','teaching','talks','contact'];
 const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'bio';
  for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id==='s-'+id);
  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id);
