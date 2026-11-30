@@ -204,7 +204,6 @@ ol.plain.rp{padding-left:22px}ol.plain.rp li::marker{color:var(--acc);font-weigh
   <a href="#publications">Publications</a>
   <a href="#projects">Projects</a>
   <a href="#talks">Presentations</a>
-  <a href="#reports">Monograph and Policy Brief</a>
   <a href="#media">Media</a>
   <a href="#contact">Contact</a>
  <span class="ink" id="ink" aria-hidden="true"></span>
@@ -277,16 +276,13 @@ ol.plain.rp{padding-left:22px}ol.plain.rp li::marker{color:var(--acc);font-weigh
  <h2>Under Preparation</h2>
  <p class="count">Working titles</p>
  <ol class="pubs" id="rev"></ol>
- <h2>Journal Referee</h2>
- <p class="count">Reviewer for</p>
- <div class="refs"><a class="ref" href="https://shop.elsevier.com/journals/current-opinion-in-environmental-sustainability/1877-3435" target="_blank" rel="noopener">Current Opinion in Environmental Sustainability</a><a class="ref" href="https://link.springer.com/journal/10113" target="_blank" rel="noopener">Regional Environmental Change</a><a class="ref" href="https://www.nature.com/srep/" target="_blank" rel="noopener">Scientific Reports</a><a class="ref" href="https://shop.elsevier.com/journals/environmental-challenges/2667-0100" target="_blank" rel="noopener">Environmental Challenges</a><a class="ref" href="https://ecoinsee.org/journal/ojs/index.php/ees" target="_blank" rel="noopener">Ecology, Economy and Society – the INSEE Journal</a><a class="ref" href="https://link.springer.com/journal/43621" target="_blank" rel="noopener">Discover Sustainability</a><a class="ref" href="https://link.springer.com/journal/40953" target="_blank" rel="noopener">Journal of Quantitative Economics</a><a class="ref" href="https://link.springer.com/journal/10457" target="_blank" rel="noopener">Agroforestry Systems</a><a class="ref" href="https://www.nature.com/palcomms/" target="_blank" rel="noopener">Humanities and Social Sciences Communications</a><a class="ref" href="https://link.springer.com/journal/42452" target="_blank" rel="noopener">Discover Applied Sciences</a><a class="ref" href="https://link.springer.com/journal/10708" target="_blank" rel="noopener">GeoJournal</a><a class="ref" href="https://in.sagepub.com/en-in/ind/review-of-development-and-change/journal203632" target="_blank" rel="noopener">Review of Development and Change</a><a class="ref" href="https://arthavijnana.gipe.ac.in/index.php/artha" target="_blank" rel="noopener">Artha Vijnana</a></div>
-</section>
-
-<section id="s-reports">
  <h2>Monograph</h2>
  <ol class="pubs" id="mono"></ol>
  <h2>Policy Brief</h2>
  <ol class="pubs" id="pb"></ol>
+ <h2>Journal Referee</h2>
+ <p class="count">Reviewer for</p>
+ <div class="refs"><a class="ref" href="https://shop.elsevier.com/journals/current-opinion-in-environmental-sustainability/1877-3435" target="_blank" rel="noopener">Current Opinion in Environmental Sustainability</a><a class="ref" href="https://link.springer.com/journal/10113" target="_blank" rel="noopener">Regional Environmental Change</a><a class="ref" href="https://www.nature.com/srep/" target="_blank" rel="noopener">Scientific Reports</a><a class="ref" href="https://shop.elsevier.com/journals/environmental-challenges/2667-0100" target="_blank" rel="noopener">Environmental Challenges</a><a class="ref" href="https://ecoinsee.org/journal/ojs/index.php/ees" target="_blank" rel="noopener">Ecology, Economy and Society – the INSEE Journal</a><a class="ref" href="https://link.springer.com/journal/43621" target="_blank" rel="noopener">Discover Sustainability</a><a class="ref" href="https://link.springer.com/journal/40953" target="_blank" rel="noopener">Journal of Quantitative Economics</a><a class="ref" href="https://link.springer.com/journal/10457" target="_blank" rel="noopener">Agroforestry Systems</a><a class="ref" href="https://www.nature.com/palcomms/" target="_blank" rel="noopener">Humanities and Social Sciences Communications</a><a class="ref" href="https://link.springer.com/journal/42452" target="_blank" rel="noopener">Discover Applied Sciences</a><a class="ref" href="https://link.springer.com/journal/10708" target="_blank" rel="noopener">GeoJournal</a><a class="ref" href="https://in.sagepub.com/en-in/ind/review-of-development-and-change/journal203632" target="_blank" rel="noopener">Review of Development and Change</a><a class="ref" href="https://arthavijnana.gipe.ac.in/index.php/artha" target="_blank" rel="noopener">Artha Vijnana</a></div>
 </section>
 
 <section id="s-media">
@@ -432,8 +428,8 @@ const reveal=sec=>{let i=0;for(const el of sec.querySelectorAll('.pcol,.lead,.pm
 // feed autoplay
 let hov=false;feed.addEventListener('mouseenter',()=>hov=true);feed.addEventListener('mouseleave',()=>hov=false);
 if(autoplay)setInterval(()=>{if(hov||!$('s-bio').classList.contains('on'))return;const end=feed.scrollLeft+feed.clientWidth>=feed.scrollWidth-4;end?feed.scrollTo({left:0,behavior:'smooth'}):step(1)},4500);
-const ids=['bio','publications','reports','media','projects','teaching','talks','contact'];
-const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'bio';
+const ids=['bio','publications','media','projects','teaching','talks','contact'];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:h==='reports'?'publications':'bio';
  for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id==='s-'+id);
  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id);
  moveInk();window.scrollTo({top:0,behavior:'instant'});const sec=$('s-'+id);reveal(sec);if(id==='bio')countUp()};
