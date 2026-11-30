@@ -204,7 +204,7 @@ ol.plain.rp{padding-left:22px}ol.plain.rp li::marker{color:var(--acc);font-weigh
   <a href="#publications">Publications</a>
   <a href="#projects">Projects</a>
   <a href="#talks">Presentations</a>
-  <a href="#media">Media</a>
+  <a href="#media">Op-Eds</a>
   <a href="#contact">Contact</a>
  <span class="ink" id="ink" aria-hidden="true"></span>
  </nav>
@@ -283,7 +283,7 @@ ol.plain.rp{padding-left:22px}ol.plain.rp li::marker{color:var(--acc);font-weigh
 </section>
 
 <section id="s-media">
- <h2>Media and Op-eds</h2>
+ <h2>Op-Eds</h2>
  <ol class="pubs" id="media"></ol>
 </section>
 
@@ -415,7 +415,7 @@ document.getElementById('next').onclick=()=>step(1);
 feed.tabIndex=0;feed.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const autoplay=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // stats with count-up
-const ST=[[P.length,'Journal articles','publications'],[MD.length,'Media articles','media'],[8,'Research projects','projects'],[T.length,'Conference talks','talks']];
+const ST=[[P.length,'Journal articles','publications'],[MD.length,'Op-Eds','media'],[8,'Research projects','projects'],[T.length,'Conference talks','talks']];
 $('stats').innerHTML=ST.map(s=>`<a class="stat" href="#${s[2]}"><b data-n="${s[0]}">${rm?s[0]:0}</b><span>${e(s[1])}</span></a>`).join('');
 const countUp=()=>{if(rm)return;setTimeout(()=>{for(const b of document.querySelectorAll('.stat b'))b.textContent=b.dataset.n},1400);for(const b of document.querySelectorAll('.stat b')){const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
 // scroll reveal
