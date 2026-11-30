@@ -170,6 +170,26 @@ main{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,3vw,
  .pcol .role{margin-top:0;text-align:left}
  .pcol .icons{justify-content:flex-start;margin-top:8px}
 }
+
+/* ---- gentle motion ---- */
+.topbar nav{position:relative}
+.topbar nav a.on{border-bottom-color:transparent}
+.ink{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);border-radius:2px;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.topbar{transition:box-shadow .3s}.topbar.sh{box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
+section.on{animation:fade .5s cubic-bezier(.2,.7,.2,1) both}
+.pcol .photo{box-shadow:0 18px 36px -24px rgba(10,50,47,.55);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pcol .photo:hover{transform:translateY(-3px);box-shadow:0 26px 40px -24px rgba(10,50,47,.6)}
+.pcol .photo:hover img{transform:scale(1.04)}
+.icons a:not(.todo):hover{transform:translateY(-2px)}
+.stats{background:linear-gradient(120deg,#0f3f3c,#16605b 40%,#1f7a71 60%,#16605b 80%,#0f3f3c);background-size:220% 100%;animation:sheen 16s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.stat{border-radius:6px}
+.stat:hover b{transform:translateY(-2px)}.stat b{transition:transform .25s,color .2s}
+.fact:hover,.feed article:hover{transform:translateY(-3px);box-shadow:0 14px 28px -20px rgba(10,50,47,.45)}
+.pubs li:hover{transform:translateY(-2px);box-shadow:0 12px 26px -22px rgba(10,50,47,.5)}
+.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.stats,section.on{animation:none}.ink{transition:none}}
 </style>
 </head>
 <body>
@@ -185,6 +205,7 @@ main{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,3vw,
   <a href="#teaching">Teaching</a>
   <a href="#talks">Presentations</a>
   <a href="#contact">Contact</a>
+ <span class="ink" id="ink" aria-hidden="true"></span>
  </nav>
  </div>
 </header>
@@ -383,23 +404,25 @@ const step=d=>feed.scrollBy({left:d*(feed.firstElementChild.offsetWidth+14),beha
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 feed.tabIndex=0;feed.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1)});
-const reduce=true;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const autoplay=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // stats with count-up
 const ST=[[P.length,'Journal articles','publications'],[MD.length,'Media articles','media'],[8,'Research projects','projects'],[T.length,'Conference talks','talks']];
 $('stats').innerHTML=ST.map(s=>`<a class="stat" href="#${s[2]}"><b data-n="${s[0]}">${rm?s[0]:0}</b><span>${e(s[1])}</span></a>`).join('');
 const countUp=()=>{if(rm)return;setTimeout(()=>{for(const b of document.querySelectorAll('.stat b'))b.textContent=b.dataset.n},1400);for(const b of document.querySelectorAll('.stat b')){const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
 // scroll reveal
 const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}},{rootMargin:'0px 0px -40px 0px'}):null;
-const reveal=sec=>{let i=0;for(const el of sec.querySelectorAll('.pubs li:not(.in),.fact,.feed article,#talks li,.bio p,.wheel,section>p,section>h3')){if(!io){el.classList.add('in');continue}el.classList.add('rv');el.style.transitionDelay=Math.min(i++*60,360)+'ms';io.observe(el)}};
+const reveal=sec=>{let i=0;for(const el of sec.querySelectorAll('.pcol,.lead,.pmain p,.stats,section>h2,.pubs li:not(.in),.fact,.feed article,#talks li,.wheel,section>p,section>h3,ul.plain li,.tools')){if(!io||el.classList.contains('in')){el.classList.add('in');continue}el.classList.add('rv');el.style.transitionDelay=Math.min(i++*60,360)+'ms';el.addEventListener('transitionend',()=>{el.classList.remove('rv');el.style.transitionDelay=''},{once:true});io.observe(el)}};
 // progress bar
 // feed autoplay
 let hov=false;feed.addEventListener('mouseenter',()=>hov=true);feed.addEventListener('mouseleave',()=>hov=false);
-if(!reduce)setInterval(()=>{if(hov||!$('s-bio').classList.contains('on'))return;const end=feed.scrollLeft+feed.clientWidth>=feed.scrollWidth-4;end?feed.scrollTo({left:0,behavior:'smooth'}):step(1)},4500);
+if(autoplay)setInterval(()=>{if(hov||!$('s-bio').classList.contains('on'))return;const end=feed.scrollLeft+feed.clientWidth>=feed.scrollWidth-4;end?feed.scrollTo({left:0,behavior:'smooth'}):step(1)},4500);
 const ids=['bio','publications','reports','media','projects','teaching','talks','contact'];
 const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'bio';
  for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id==='s-'+id);
  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id);
- window.scrollTo(0,0);const sec=$('s-'+id);reveal(sec);if(id==='bio')countUp()};
+ moveInk();window.scrollTo({top:0,behavior:'instant'});const sec=$('s-'+id);reveal(sec);if(id==='bio')countUp()};
+function moveInk(){const n=$('nav'),a=n.querySelector('a.on'),k=$('ink');if(!a||!k)return;k.style.width=a.offsetWidth-22+'px';k.style.transform=`translateX(${a.offsetLeft+11}px)`;if(!reduce)a.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}
+window.addEventListener('resize',moveInk);addEventListener('scroll',()=>document.querySelector('.topbar').classList.toggle('sh',scrollY>4),{passive:true});document.fonts&&document.fonts.ready.then(moveInk);
 window.addEventListener('hashchange',show);show();
 }
 </script>
