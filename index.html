@@ -260,17 +260,19 @@ mark{background:light-dark(#d8efe9,#1f4a45);color:inherit;border-radius:2px}
 
 <section id="s-projects">
  <h2>Projects</h2>
- <h3>Ongoing</h3>
+ <h3>Ongoing (2025&ndash;26)</h3>
  <ol class="pubs">
-  <li><div class="t">Optimal Utilization of Solar Energy for Electric Vehicles (EVs): Comprehensive Analysis and Strategic Measures</div><div class="j">Funded by the Indian Council of Social Science Research (ICSSR), jointly</div></li>
-  <li><div class="t">Impact of Change on the Livelihood of Agricultural Households on the Coastal Regions of India</div><div class="j">Funded by the Ministry of Agriculture and Farmers Welfare, Government of India, jointly</div></li>
-  <li><div class="t">Rejuvenating Rice Fallow Land: An All-India Study Using Remote Sensing and GIS</div><div class="j">Funded by the Ministry of Agriculture and Farmers Welfare, Government of India, jointly</div></li>
+  <li><div class="t">Food and Nutritional Security in India</div><div class="j">Ministry of Agriculture and Farmers Welfare, Government of India &middot; jointly</div></li>
+  <li><div class="t">Impact of Change on the Livelihood of Agricultural Households on the Coastal Regions of India</div><div class="j">Ministry of Agriculture and Farmers Welfare, Government of India &middot; jointly</div></li>
+  <li><div class="t">Rejuvenating Rice Fallow Land: An All-India Study Using Remote Sensing and GIS</div><div class="j">Ministry of Agriculture and Farmers Welfare, Government of India &middot; jointly</div></li>
  </ol>
  <h3>Completed</h3>
  <ol class="pubs">
+  <li><div class="t">Optimal Utilization of Solar Energy for Electric Vehicles (EVs): Comprehensive Analysis and Strategic Measures</div><div class="j">Co-PI &middot; Indian Council of Social Science Research (ICSSR) &middot; 2026, jointly</div></li>
   <li><div class="t">SDG Report: chapter on &lsquo;Climate Action: Take Urgent Action to Combat Climate Change and Its Impacts&rsquo;</div><div class="j">Co-PI &middot; Planning Department, Government of Telangana &middot; 2021</div></li>
   <li><div class="t">Mapping of Science and Technology Interventions in Achieving SDGs in Telangana State</div><div class="j">Co-PI &middot; Telangana State Council of Science and Technology (TSCOST) and DST, Government of India &middot; 2021, jointly</div></li>
-  <li><div class="t">Crop Diversification in Telangana: Problems, Perspectives and Policy</div><div class="j">PI &middot; Planning Department, Government of Telangana &middot; 2020, jointly</div></li>
+  <li><div class="t">Crop Diversification in Telangana: Problems, Perspectives and Policy</div><div class="j">PI &middot; Planning Department, Government of Telangana &middot; 2021, jointly</div></li>
+  <li><div class="t">An Assessment of Millet-Based Agro-Biodiversity Systems Enriched with a Mix of Modern and Traditional Ecological Packages</div><div class="j">Sponsored by the Deccan Development Society &middot; 2020, jointly</div></li>
  </ol>
 </section>
 
@@ -378,7 +380,7 @@ document.getElementById('next').onclick=()=>step(1);
 feed.tabIndex=0;feed.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1)});
 const reduce=true;
 // stats with count-up
-const ST=[[P.length,'Journal articles','publications'],[W.length+M.length+B.length,'Working papers','working-papers'],[MD.length,'Media articles','media'],[6,'Research projects','projects'],[T.length,'Conference talks','talks']];
+const ST=[[P.length,'Journal articles','publications'],[W.length+M.length+B.length,'Working papers','working-papers'],[MD.length,'Media articles','media'],[8,'Research projects','projects'],[T.length,'Conference talks','talks']];
 $('stats').innerHTML=ST.map(s=>`<a class="stat" href="#${s[2]}"><b data-n="${s[0]}">${reduce?s[0]:0}</b><span>${e(s[1])}</span></a>`).join('');
 const countUp=()=>{if(reduce)return;for(const b of document.querySelectorAll('.stat b')){const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
 // scroll reveal
