@@ -444,7 +444,9 @@ const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:h==='r
 function moveInk(){const n=$('nav'),a=n.querySelector('a.on'),k=$('ink');if(!a||!k)return;k.style.width=a.offsetWidth-22+'px';k.style.transform=`translateX(${a.offsetLeft+11}px)`;if(!reduce)a.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}
 window.addEventListener('resize',moveInk);addEventListener('scroll',()=>document.querySelector('.topbar').classList.toggle('sh',scrollY>4),{passive:true});document.fonts&&document.fonts.ready.then(moveInk);
 window.addEventListener('hashchange',show);show();
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'bio';if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+'#'+h,title:document.title+' / '+h})});
 }
 </script>
+<script data-goatcounter="https://dayakar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
